@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credential Issuer — Verifiable Credentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">◆</span>
+        <span>Credential Issuer</span>
+      </div>
+      <p class="tagline">Issue W3C Verifiable Credentials to graduates</p>
+    </header>
+
+    <main class="main">
+      <!-- Step 1: Upload -->
+      <section id="upload-section" class="section active">
+        <div class="upload-zone" id="upload-zone">
+          <div class="upload-content">
+            <div class="upload-icon">📄</div>
+            <h3>Drop your CSV here</h3>
+            <p>or click to browse</p>
+            <input type="file" id="file-input" accept=".csv" hidden>
+          </div>
+        </div>
+        <div class="upload-actions">
+          <button type="button" class="btn btn-secondary" id="load-demo-btn">Load demo data</button>
+          <button type="button" class="btn btn-text" id="download-sample-btn">Download sample CSV</button>
+        </div>
+      </section>
+
+      <!-- Step 2: Preview & Select -->
+      <section id="preview-section" class="section">
+        <div class="section-header">
+          <h2>Graduates</h2>
+          <div class="selection-actions">
+            <button type="button" class="btn btn-text" id="select-all-btn">Select all</button>
+            <span class="separator">|</span>
+            <button type="button" class="btn btn-text" id="deselect-all-btn">Deselect all</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="graduates-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="select-all-checkbox" aria-label="Select all"></th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Degree</th>
+                <th>Institution</th>
+                <th>Graduation Date</th>
+              </tr>
+            </thead>
+            <tbody id="graduates-tbody"></tbody>
+          </table>
+        </div>
+        <div class="preview-actions">
+          <button type="button" class="btn btn-text" id="back-upload-btn">← Upload different file</button>
+          <button type="button" class="btn btn-primary" id="issue-btn">
+            <span class="btn-text">Issue credentials</span>
+            <span class="btn-count" id="issue-count">(0)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 3: Progress -->
+      <section id="progress-section" class="section">
+        <div class="progress-card">
+          <div class="progress-spinner"></div>
+          <h3>Issuing credentials...</h3>
+          <p class="progress-status" id="progress-status">Preparing batch</p>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 4: Success -->
+      <section id="success-section" class="section">
+        <div class="success-card">
+          <div class="success-icon">✓</div>
+          <h3>Credentials issued successfully</h3>
+          <p class="success-count" id="success-count">0 credentials signed</p>
+          <div class="success-actions">
+            <button type="button" class="btn btn-primary" id="download-all-btn">Download all as ZIP</button>
+            <button type="button" class="btn btn-secondary" id="start-over-btn">Issue more</button>
+          </div>
+          <div class="credentials-list" id="credentials-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>W3C Verifiable Credentials · Demo MVP</p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
